@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IG Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; background: #111; color: #eee; padding: 20px; max-width: 800px; margin: auto; }
+        input, textarea, button { display: block; width: 100%; margin: 8px 0; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #222; color: #eee; box-sizing: border-box; }
+        button { background: #e1306c; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background: #c1275e; }
+        .task { background: #1c1c1c; padding: 12px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #e1306c; }
+        .stop-btn { background: #d00; width: auto; padding: 6px 14px; margin-top: 8px; }
+        .stop-btn:hover { background: #a00; }
+        h2, h3 { color: #e1306c; }
+        .section { background: #181818; padding: 15px; border-radius: 10px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+{% if show_login %}
+    <h2>🔒 IG Panel Login</h2>
+    <div class="section">
+        <form method="post" action="/login">
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+{% else %}
+    <h2>📱 IG Panel</h2>
+
+    <div class="section">
+        <h3>⚔️ Naya Attack Task</h3>
+        <form method="post" action="/add_attack">
+            <input type="text" name="session_id" placeholder="Session ID (sessionid cookie)" required>
+            <input type="text" name="group_url" placeholder="Group URL (https://www.instagram.com/direct/t/...)" required>
+            <input type="text" name="target" placeholder="Target name (e.g. Rahul)" required>
+            <button type="submit">Attack Add Karein</button>
+        </form>
+    </div>
+
+    <div class="section">
+        <h3>💗 Naya Name Changer Task</h3>
+        <form method="post" action="/add_name_changer">
+            <input type="text" name="session_id" placeholder="Session ID (sessionid cookie)" required>
+            <input type="text" name="group_url" placeholder="Group URL (https://www.instagram.com/direct/t/...)" required>
+            <input type="text" name="target" placeholder="Target name (e.g. Rahul)" required>
+            <button type="submit">Name Changer Add Karein</button>
+        </form>
+    </div>
+
+    <div class="section">
+        <h3>📋 Tasks</h3>
+        {% if tasks %}
+            {% for tid, t in tasks.items() %}
+            <div class="task">
+                <b>Task {{ tid }}</b> — <span style="color:#e1306c">{{ t.task_type }}</span> — {{ t.status }}<br>
+                Group: {{ t.group_url }}<br>
+                Target: {{ t.payload.get('target', '') }}<br>
+                <form method="post" action="/stop/{{ tid }}" style="display:inline">
+                    <button class="stop-btn">⏹ Stop</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Koi task nahi hai. Upar se add karein.</p>
+        {% endif %}
+    </div>
+{% endif %}
+</body>
+          </html>
